@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.LeaderboardPage"
+             Title="Leaderboard">
+    <Grid RowDefinitions="Auto,*" Padding="20,8,20,0" RowSpacing="14">
+        <VerticalStackLayout Spacing="2">
+            <Label Text="Leaderboard" Style="{StaticResource PageTitle}" />
+            <Label Text="Ranked by total XP. Win matches to climb." Style="{StaticResource Sub}" />
+        </VerticalStackLayout>
+        <RefreshView Grid.Row="1" x:Name="Refresher" Refreshing="OnRefreshing">
+            <CollectionView x:Name="ItemsList" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="No players yet." Style="{StaticResource Sub}" HorizontalOptions="Center" Margin="0,48" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="14,12">
+                            <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="12">
+                                <Border Style="{StaticResource Tile}" WidthRequest="36" HeightRequest="36" StrokeShape="RoundRectangle 18">
+                                    <Label Text="{Binding Rank}" FontFamily="JakartaBold" FontSize="14" TextColor="{StaticResource Brand}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Username}" Style="{StaticResource Strong}" />
+                                    <Label Text="{Binding Subtitle}" Style="{StaticResource Sub}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding XpText}" FontFamily="JakartaSemi" FontSize="14"
+                                       TextColor="{StaticResource Brand2}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

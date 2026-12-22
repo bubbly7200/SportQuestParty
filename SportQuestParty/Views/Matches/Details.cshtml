@@ -1,0 +1,59 @@
+@model Match
+@{
+    ViewData["Title"] = $"Match #{Model.MatchId}";
+    var a = Model.Players.FirstOrDefault(p => p.Team == Team.A);
+    var b = Model.Players.FirstOrDefault(p => p.Team == Team.B);
+}
+<h1 class="h3 page-title">Match #@Model.MatchId</h1>
+<p class="page-sub">@Model.GameMode?.ModeName · @(Model.Room?.RoomName ?? "Recorded by admin") · @Model.StartedAt.ToString("dd MMM yyyy, HH:mm") · @Model.Status</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row align-items-center text-center">
+            <div class="col-4">
+                @AvatarHtml.Render(a?.User?.Avatar, 64)
+                <div class="fw-bold mt-2 text-danger">@(a?.User?.Username ?? "–")</div>
+                <span class="badge badge-red">Red</span>
+            </div>
+            <div class="col-4">
+                <div class="display-5 fw-bold">@Model.TeamAScore – @Model.TeamBScore</div>
+                <div class="text-muted">Winner: <b>@Match.TeamName(Model.WinningTeam)</b></div>
+                <div class="small text-muted">Duration @Model.Duration().ToString(@"mm\:ss")</div>
+            </div>
+            <div class="col-4">
+                @AvatarHtml.Render(b?.User?.Avatar, 64)
+                <div class="fw-bold mt-2 text-primary">@(b?.User?.Username ?? "Guest")</div>
+                <span class="badge badge-blue">Blue</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Players &amp; rewards</div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Player</th><th>Team</th><th>Goals</th><th>Result</th><th>XP earned</th><th>Coins earned</th></tr></thead>
+            <tbody>
+                @foreach (var p in Model.Players.OrderBy(p => p.Team))
+                {
+                    <tr>
+                        <td>@p.User?.Username</td>
+                        <td><span class="badge @(p.Team == Team.A ? "badge-red" : "badge-blue")">@Match.TeamName(p.Team)</span></td>
+                        <td>@p.Goals</td>
+                        <td><span class="badge badge-@p.Result.ToString().ToLower()">@p.Result</span></td>
+                        <td>+@p.XPEarned</td>
+                        <td>@p.CoinsEarned</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Edit" asp-route-id="@Model.MatchId" class="btn btn-primary">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.MatchId" class="btn btn-outline-danger">Delete</a>
+}
+<a asp-action="Index" class="btn btn-outline-secondary">Back to matches</a>

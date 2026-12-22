@@ -1,0 +1,41 @@
+@model GameMode
+@{
+    ViewData["Title"] = Model.ModeName;
+    var finished = Model.Matches.Where(m => m.Status == MatchStatus.Finished).ToList();
+}
+<h1 class="h3 page-title">@Model.ModeName</h1>
+<p class="page-sub">@Model.SportType · @(Model.IsActive ? "Active" : "Coming soon / disabled")</p>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">Rules &amp; rewards</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">@Model.Description</li>
+                <li class="list-group-item d-flex justify-content-between"><span>Players</span><b>@Model.MinPlayers – @Model.MaxPlayers</b></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Goals to win</span><b>@Model.GoalsToWin</b></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Time limit</span><b>@Model.DurationSec s</b></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Win reward</span><b>+@Model.WinXP XP, @Model.WinCoins coins</b></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Draw / lose XP</span><b>+@(Model.WinXP / 2) / +@(Model.WinXP / 4)</b></li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="row g-3">
+            <div class="col-6"><div class="stat-tile"><div class="label">Rooms using it</div><div class="value">@Model.Rooms.Count</div></div></div>
+            <div class="col-6"><div class="stat-tile"><div class="label">Matches played</div><div class="value">@finished.Count</div></div></div>
+            <div class="col-6"><div class="stat-tile"><div class="label">Avg goals / match</div><div class="value">@(finished.Any() ? finished.Average(m => m.TeamAScore + m.TeamBScore).ToString("0.0") : "–")</div></div></div>
+            <div class="col-6"><div class="stat-tile"><div class="label">Red win %</div><div class="value">@(finished.Any() ? (100.0 * finished.Count(m => m.WinningTeam == Team.A) / finished.Count).ToString("0") + "%" : "–")</div></div></div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.GameModeId" class="btn btn-primary">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.GameModeId" class="btn btn-outline-danger">Delete</a>
+    }
+    @if (Model.IsActive) { <a asp-controller="Rooms" asp-action="Create" class="btn btn-play">Play this mode</a> }
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+</div>

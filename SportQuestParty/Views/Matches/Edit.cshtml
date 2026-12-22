@@ -1,0 +1,16 @@
+@model MatchFormViewModel
+@{
+    ViewData["Title"] = "Edit match";
+}
+<h1 class="h3 page-title">Edit match #@Model.MatchId</h1>
+<p class="page-sub">Correct the players, score or status (e.g. after a dispute). XP that was already given is not changed.</p>
+<div class="card" style="max-width:900px">
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="@Model.MatchId" method="post">
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a asp-action="Details" asp-route-id="@Model.MatchId" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

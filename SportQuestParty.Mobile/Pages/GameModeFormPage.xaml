@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.GameModeFormPage"
+             Title="Game mode">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24" Spacing="14">
+            <Label x:Name="HeaderLabel" Text="New game mode" Style="{StaticResource PageTitle}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Mode name" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="NameEntry" MaxLength="50" />
+                    </Border>
+                    <Label Text="Sport" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="SportPicker" Title="Sport">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Football</x:String>
+                                    <x:String>Badminton</x:String>
+                                    <x:String>Basketball</x:String>
+                                    <x:String>Table Tennis</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Border>
+                    <Label Text="Description" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Editor x:Name="DescEditor" AutoSize="TextChanges" MaxLength="255" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Min players" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry x:Name="MinEntry" Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Max players" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry x:Name="MaxEntry" Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Goals to win" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry x:Name="GoalsEntry" Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Time limit (sec)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry x:Name="DurationEntry" Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Win XP" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry x:Name="XpEntry" Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Win coins" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry x:Name="CoinsEntry" Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                        <VerticalStackLayout>
+                            <Label Text="Active" Style="{StaticResource Strong}" />
+                            <Label Text="Players can create rooms with this mode" Style="{StaticResource Sub}" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="ActiveSwitch" Grid.Column="1" IsToggled="True" />
+                    </Grid>
+
+                    <Label x:Name="ErrorLabel" Style="{StaticResource ErrorText}" IsVisible="False" />
+                    <Button x:Name="SaveButton" Text="Create mode" Clicked="OnSaveClicked" Margin="0,10,0,0" />
+                    <Button x:Name="DeleteButton" Text="Delete mode" Style="{StaticResource DangerButton}" Clicked="OnDeleteClicked" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

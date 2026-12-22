@@ -1,0 +1,21 @@
+@model MatchFormViewModel
+@{
+    ViewData["Title"] = "Record match";
+}
+<h1 class="h3 page-title">Record a match</h1>
+<p class="page-sub">For offline / tournament games played outside the app. The winner is worked out from the score.</p>
+<div class="card" style="max-width:900px">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <partial name="_Form" model="Model" />
+            <div class="form-check mb-3">
+                <input asp-for="ApplyRewards" class="form-check-input" />
+                <label asp-for="ApplyRewards" class="form-check-label"></label>
+                <div class="form-text">Adds XP, coins and win/loss to both players (only for Finished matches).</div>
+            </div>
+            <button type="submit" class="btn btn-success">Save match</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

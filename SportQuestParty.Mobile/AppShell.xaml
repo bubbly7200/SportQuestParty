@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:SportQuestParty.Mobile.Pages"
+       x:Class="SportQuestParty.Mobile.AppShell"
+       Title="SportQuest Party"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#F6F6F3"
+       Shell.ForegroundColor="#1F3D33"
+       Shell.TitleColor="#1D1D1F"
+       Shell.TabBarBackgroundColor="#FFFFFF"
+       Shell.TabBarForegroundColor="#1F3D33"
+       Shell.TabBarTitleColor="#1F3D33"
+       Shell.TabBarUnselectedColor="#A1A1A6">
+
+    <!-- 1. Login (no tab bar) -->
+    <ShellContent Route="login"
+                  Shell.NavBarIsVisible="False"
+                  Shell.TabBarIsVisible="False"
+                  ContentTemplate="{DataTemplate pages:LoginPage}" />
+
+    <!-- 2. Main menu after login: 5 tabs (Bootstrap Icons, same as the website) -->
+    <TabBar Route="main">
+        <ShellContent Title="Home" Route="home" ContentTemplate="{DataTemplate pages:HomePage}">
+            <ShellContent.Icon><FontImageSource FontFamily="Icons" Glyph="{StaticResource IcHome}" Color="#1F3D33" Size="22" /></ShellContent.Icon>
+        </ShellContent>
+        <ShellContent Title="Rooms" Route="rooms" ContentTemplate="{DataTemplate pages:RoomsPage}">
+            <ShellContent.Icon><FontImageSource FontFamily="Icons" Glyph="{StaticResource IcRooms}" Color="#1F3D33" Size="22" /></ShellContent.Icon>
+        </ShellContent>
+        <ShellContent Title="Modes" Route="modes" ContentTemplate="{DataTemplate pages:GameModesPage}">
+            <ShellContent.Icon><FontImageSource FontFamily="Icons" Glyph="{StaticResource IcModes}" Color="#1F3D33" Size="22" /></ShellContent.Icon>
+        </ShellContent>
+        <ShellContent Title="Matches" Route="matches" ContentTemplate="{DataTemplate pages:MatchesPage}">
+            <ShellContent.Icon><FontImageSource FontFamily="Icons" Glyph="{StaticResource IcMatches}" Color="#1F3D33" Size="22" /></ShellContent.Icon>
+        </ShellContent>
+        <ShellContent Title="Profile" Route="profile" ContentTemplate="{DataTemplate pages:ProfilePage}">
+            <ShellContent.Icon><FontImageSource FontFamily="Icons" Glyph="{StaticResource IcProfile}" Color="#1F3D33" Size="22" /></ShellContent.Icon>
+        </ShellContent>
+    </TabBar>
+</Shell>

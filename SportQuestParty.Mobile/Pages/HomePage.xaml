@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.HomePage"
+             Shell.NavBarIsVisible="False"
+             Title="Home">
+    <RefreshView x:Name="Refresher" Refreshing="OnRefreshing">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,24,20,24" Spacing="16">
+
+                <!-- Greeting -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="Welcome back" Style="{StaticResource Sub}" />
+                        <Label x:Name="NameLabel" Style="{StaticResource PageTitle}" />
+                    </VerticalStackLayout>
+                    <Grid Grid.Column="1" WidthRequest="56" HeightRequest="56" VerticalOptions="Center">
+                        <Border x:Name="AvatarCircle" StrokeThickness="3" Stroke="White"
+                                StrokeShape="RoundRectangle 28" BackgroundColor="#7F77DD">
+                            <Label x:Name="FaceLabel" Text="🙂" FontSize="26"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label x:Name="HatLabel" FontSize="20" HorizontalOptions="Center"
+                               VerticalOptions="Start" Margin="0,-14,0,0" />
+                    </Grid>
+                </Grid>
+
+                <!-- Level card -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Your progress" Style="{StaticResource Kicker}" />
+                                <Label FontFamily="JakartaBold" FontSize="22">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Level " />
+                                            <Span x:Name="LevelSpan" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" Style="{StaticResource Pill}">
+                                <Label x:Name="XpText" Style="{StaticResource PillText}" />
+                            </Border>
+                        </Grid>
+
+                        <ProgressBar x:Name="XpBar" BackgroundColor="{StaticResource Sage}" HeightRequest="6" />
+
+                        <Grid ColumnDefinitions="*,Auto,*,Auto,*">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Level" Style="{StaticResource Sub}" />
+                                <Label x:Name="LevelLabel" Style="{StaticResource H2}" FontSize="18" />
+                            </VerticalStackLayout>
+                            <BoxView Grid.Column="1" Color="{StaticResource Line}" WidthRequest="1" Margin="8,2" />
+                            <VerticalStackLayout Grid.Column="2" Spacing="2">
+                                <Label Text="Total XP" Style="{StaticResource Sub}" />
+                                <Label x:Name="XpLabel" Style="{StaticResource H2}" FontSize="18" />
+                            </VerticalStackLayout>
+                            <BoxView Grid.Column="3" Color="{StaticResource Line}" WidthRequest="1" Margin="8,2" />
+                            <VerticalStackLayout Grid.Column="4" Spacing="2">
+                                <Label Text="Coins" Style="{StaticResource Sub}" />
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="{StaticResource IcCoin}" Style="{StaticResource Icon}" FontSize="14" TextColor="{StaticResource AmberInk}" />
+                                    <Label x:Name="CoinsLabel" Style="{StaticResource H2}" FontSize="18" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Quick actions -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" Text="Create room" Clicked="OnCreateRoomClicked">
+                        <Button.ImageSource>
+                            <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcPlus}" Color="White" Size="16" />
+                        </Button.ImageSource>
+                    </Button>
+                    <Button Grid.Column="1" Text="Join code" Style="{StaticResource SoftButton}" Clicked="OnJoinClicked">
+                        <Button.ImageSource>
+                            <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcKey}" Color="#1F3D33" Size="16" />
+                        </Button.ImageSource>
+                    </Button>
+                </Grid>
+
+                <!-- Top players -->
+                <Border Style="{StaticResource Card}" Padding="18,16">
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4">
+                            <Label Text="Top players" Style="{StaticResource H2}" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="See all" Style="{StaticResource ChipButton}" Clicked="OnLeaderboardClicked" />
+                        </Grid>
+                        <VerticalStackLayout x:Name="TopList" Spacing="2">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="12" Padding="0,6">
+                                        <Border Style="{StaticResource Tile}" WidthRequest="36" HeightRequest="36" StrokeShape="RoundRectangle 18">
+                                            <Label Text="{Binding Rank}" FontFamily="JakartaBold" FontSize="14" TextColor="{StaticResource Brand}"
+                                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Username}" Style="{StaticResource Strong}" />
+                                            <Label Text="{Binding Subtitle}" Style="{StaticResource Sub}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding XpText}" FontFamily="JakartaSemi" FontSize="14"
+                                               TextColor="{StaticResource Brand2}" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label x:Name="ErrorLabel" Style="{StaticResource ErrorText}" IsVisible="False" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

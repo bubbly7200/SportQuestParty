@@ -1,0 +1,24 @@
+@model Match
+@{
+    ViewData["Title"] = "Delete match";
+}
+<h1 class="h3 page-title text-danger">Delete match #@Model.MatchId?</h1>
+<p class="page-sub">The match and its player records are removed. Players keep the XP they already earned.</p>
+<div class="card" style="max-width:520px">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-5">Mode</dt><dd class="col-7">@Model.GameMode?.ModeName</dd>
+            <dt class="col-5">Date</dt><dd class="col-7">@Model.StartedAt.ToString("dd MMM yyyy, HH:mm")</dd>
+            <dt class="col-5">Players</dt><dd class="col-7">@string.Join(" vs ", Model.Players.OrderBy(p => p.Team).Select(p => p.User?.Username))</dd>
+            <dt class="col-5">Score</dt><dd class="col-7">@Model.TeamAScore – @Model.TeamBScore</dd>
+            <dt class="col-5">Status</dt><dd class="col-7">@Model.Status</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.MatchId" />
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+@model IEnumerable<GameMode>
+@{
+    ViewData["Title"] = "Game modes";
+    var sports = (List<string>)ViewBag.Sports;
+    var isAdmin = User.IsInRole("Admin");
+}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 page-title">Game modes</h1>
+        <div class="text-muted">The sports games you can play. @(isAdmin ? "As admin you can add, edit, disable or delete modes." : "")</div>
+    </div>
+    @if (isAdmin) { <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i>New game mode</a> }
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a asp-action="Index" class="btn btn-sm @(ViewBag.Sport == null ? "btn-success" : "btn-outline-success")">All</a>
+    @foreach (var s in sports)
+    {
+        <a asp-action="Index" asp-route-sport="@s" class="btn btn-sm @((string?)ViewBag.Sport == s ? "btn-success" : "btn-outline-success")">@s</a>
+    }
+</div>
+
+<div class="row g-3">
+    @foreach (var g in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 @(g.IsActive ? "" : "opacity-75")">
+                @if (!string.IsNullOrEmpty(g.ThumbnailUrl))
+                {
+                    <img src="@g.ThumbnailUrl" class="card-img-top" alt="@g.ModeName" style="height:140px;object-fit:cover;border-radius:14px 14px 0 0" />
+                }
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="fw-bold fs-5">@g.ModeName</div>
+                        @if (g.IsActive) { <span class="badge bg-success">Active</span> } else { <span class="badge bg-secondary">Coming soon</span> }
+                    </div>
+                    <div class="small text-muted mb-2">@g.SportType · @g.MinPlayers–@g.MaxPlayers players</div>
+                    <p class="small flex-grow-1">@g.Description</p>
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        <span class="badge bg-light text-dark border">First to @g.GoalsToWin</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-clock me-1"></i>@(g.DurationSec / 60)m @(g.DurationSec % 60)s</span>
+                        <span class="badge bg-success">+@g.WinXP XP</span>
+                        <span class="badge bg-warning text-dark"><i class="bi bi-coin me-1"></i>@g.WinCoins</span>
+                        <span class="badge bg-light text-dark border">@g.Matches.Count played</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                        <a asp-action="Details" asp-route-id="@g.GameModeId" class="btn btn-sm btn-outline-secondary">Details</a>
+                        @if (isAdmin)
+                        {
+                            <a asp-action="Edit" asp-route-id="@g.GameModeId" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@g.GameModeId" class="btn btn-sm btn-outline-danger">Delete</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

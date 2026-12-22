@@ -1,0 +1,76 @@
+@model List<User>
+@using SportQuestParty.Controllers
+@{
+    ViewData["Title"] = "Leaderboard";
+    var weekly = (List<WeeklyRow>)ViewBag.Weekly;
+    string sort = ViewBag.Sort;
+    var me = User.Identity?.Name;
+    var podium = Model.Take(3).ToList();
+}
+<h1 class="h3 page-title">Leaderboard</h1>
+<p class="page-sub">Win matches to earn XP and climb the ranks.</p>
+
+@if (podium.Count == 3)
+{
+    <div class="row g-3 mb-4 align-items-end text-center">
+        @foreach (var (u, place, h) in new[] { (podium[1], 2, 110), (podium[0], 1, 140), (podium[2], 3, 90) })
+        {
+            <div class="col-4">
+                @AvatarHtml.Render(u.Avatar, place == 1 ? 72 : 56)
+                <div class="fw-bold mt-2">@u.Username</div>
+                <div class="small text-muted mb-2">@u.TotalXP XP</div>
+                <div class="rounded-top-3 d-flex align-items-center justify-content-center text-white fw-bold fs-3"
+                     style="height:@(h)px;background:@(place == 1 ? "#EF9F27" : place == 2 ? "#B4B2A9" : "#D85A30")">@place</div>
+            </div>
+        }
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span>All-time ranking</span>
+                <div class="btn-group btn-group-sm">
+                    <a asp-route-sort="xp" class="btn @(sort == "xp" ? "btn-success" : "btn-outline-success")">XP</a>
+                    <a asp-route-sort="wins" class="btn @(sort == "wins" ? "btn-success" : "btn-outline-success")">Wins</a>
+                    <a asp-route-sort="winrate" class="btn @(sort == "winrate" ? "btn-success" : "btn-outline-success")">Win rate</a>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr><th>#</th><th>Player</th><th>Level</th><th>XP</th><th>W / L</th><th>Win rate</th></tr></thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var u = Model[i];
+                            <tr class="@(u.Username == me ? "table-success" : "")">
+                                <td class="rank-@(i + 1)">@(i + 1)</td>
+                                <td><div class="d-flex align-items-center gap-2">@AvatarHtml.Render(u.Avatar, 30) <span class="fw-semibold">@u.Username</span></div></td>
+                                <td>@u.Level</td>
+                                <td>@u.TotalXP</td>
+                                <td>@u.Wins / @u.Losses</td>
+                                <td>@u.WinRate()%</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">This week</div>
+            <ul class="list-group list-group-flush">
+                @if (!weekly.Any()) { <li class="list-group-item text-muted">No matches this week yet.</li> }
+                @for (int i = 0; i < weekly.Count; i++)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span><span class="rank-@(i + 1)">#@(i + 1)</span> @weekly[i].Username</span>
+                        <span class="fw-bold">@weekly[i].XP XP <span class="small text-muted">(@weekly[i].Wins W)</span></span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

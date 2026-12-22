@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.RoomsPage"
+             Shell.NavBarIsVisible="False"
+             Title="Rooms">
+    <Grid RowDefinitions="Auto,*" Padding="20,24,20,0" RowSpacing="16">
+        <VerticalStackLayout Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Rooms" Style="{StaticResource PageTitle}" />
+                    <Label Text="Tap a room to play, edit or delete it." Style="{StaticResource Sub}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Clicked="OnAddClicked" WidthRequest="48" HeightRequest="48"
+                        MinimumHeightRequest="48" Padding="0" CornerRadius="24" VerticalOptions="Center">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcPlus}" Color="White" Size="20" />
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+            <Button Text="Join with room code" Style="{StaticResource SoftButton}" Clicked="OnJoinClicked">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcKey}" Color="#1F3D33" Size="16" />
+                </Button.ImageSource>
+            </Button>
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="1" x:Name="Refresher" Refreshing="OnRefreshing">
+            <CollectionView x:Name="ItemsList" SelectionMode="Single" SelectionChanged="OnSelected">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Margin="0,48" Spacing="8" HorizontalOptions="Center">
+                        <Label Text="{StaticResource IcRooms}" Style="{StaticResource Icon}" FontSize="32" TextColor="{StaticResource Faint}" />
+                        <Label Text="No open rooms yet. Tap + to create one." Style="{StaticResource Sub}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="14">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Border Style="{StaticResource Tile}" WidthRequest="44" HeightRequest="44">
+                                    <Label Text="{StaticResource IcRooms}" Style="{StaticResource Icon}" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding RoomName}" Style="{StaticResource Strong}" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Subtitle}" Style="{StaticResource Sub}" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Badges}" FontSize="12" TextColor="{StaticResource SageInk}" />
+                                </VerticalStackLayout>
+                                <Border Grid.Column="2" BackgroundColor="{StaticResource Bg}" Stroke="{StaticResource Line}"
+                                        StrokeShape="RoundRectangle 10" Padding="10,6" VerticalOptions="Center">
+                                    <Label Text="{Binding RoomCode}" FontFamily="JakartaBold" FontSize="15"
+                                           CharacterSpacing="2" TextColor="{StaticResource Brand}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,66 @@
+@model User
+@{
+    ViewData["Title"] = Model.Username;
+    var history = Model.MatchPlayers.OrderByDescending(p => p.Match?.StartedAt).Take(10).ToList();
+}
+<div class="d-flex align-items-center gap-3 mb-4">
+    @AvatarHtml.Render(Model.Avatar, 72)
+    <div>
+        <h1 class="h3 mb-0">@Model.Username</h1>
+        <div class="text-muted">@Model.Email · @Model.Role · joined @Model.CreatedAt.ToString("dd MMM yyyy")</div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-2"><div class="stat-tile"><div class="label">Level</div><div class="value">@Model.Level</div></div></div>
+    <div class="col-6 col-md-2"><div class="stat-tile"><div class="label">XP</div><div class="value">@Model.TotalXP</div></div></div>
+    <div class="col-6 col-md-2"><div class="stat-tile"><div class="label">Coins</div><div class="value">@Model.Coins</div></div></div>
+    <div class="col-6 col-md-2"><div class="stat-tile"><div class="label">Wins</div><div class="value">@Model.Wins</div></div></div>
+    <div class="col-6 col-md-2"><div class="stat-tile"><div class="label">Losses</div><div class="value">@Model.Losses</div></div></div>
+    <div class="col-6 col-md-2"><div class="stat-tile"><div class="label">Win rate</div><div class="value">@Model.WinRate()%</div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">Avatar</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between"><span>Colour</span><span><span class="d-inline-block rounded-circle me-1" style="width:14px;height:14px;background:@Model.Avatar?.BodyColor"></span>@Model.Avatar?.BodyColor</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Hat</span><span>@Model.Avatar?.HatStyle</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Face</span><span>@Model.Avatar?.FaceStyle</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Emote</span><span>@Model.Avatar?.Emote</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Rooms hosted</span><span>@Model.HostedRooms.Count</span></li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">Last 10 matches</div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr><th>Date</th><th>Mode</th><th>Team</th><th>Score</th><th>Result</th><th>XP</th></tr></thead>
+                    <tbody>
+                        @if (!history.Any()) { <tr><td colspan="6" class="text-muted">No matches yet.</td></tr> }
+                        @foreach (var p in history)
+                        {
+                            <tr>
+                                <td><a asp-controller="Matches" asp-action="Details" asp-route-id="@p.MatchId">@p.Match?.StartedAt.ToString("dd MMM HH:mm")</a></td>
+                                <td>@p.Match?.GameMode?.ModeName</td>
+                                <td><span class="badge @(p.Team == Team.A ? "badge-red" : "badge-blue")">@Match.TeamName(p.Team)</span></td>
+                                <td>@p.Match?.TeamAScore – @p.Match?.TeamBScore</td>
+                                <td><span class="badge badge-@p.Result.ToString().ToLower()">@p.Result</span></td>
+                                <td>+@p.XPEarned</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.UserId" class="btn btn-primary">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.UserId" class="btn btn-outline-danger">Delete</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+</div>

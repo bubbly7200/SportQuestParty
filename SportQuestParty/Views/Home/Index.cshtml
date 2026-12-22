@@ -1,0 +1,152 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    var hour = DateTime.Now.Hour;
+    var greeting = hour < 12 ? "Good morning" : hour < 19 ? "Good afternoon" : "Good evening";
+    const double ringLen = 2 * Math.PI * 44;
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-lg-7">
+        <div class="hello-card">
+            <div>
+                @if (Model.Me != null)
+                {
+                    <div class="text-muted small">@greeting</div>
+                    <h1>Ready for a match,<br />@Model.Me.Username?</h1>
+                }
+                else
+                {
+                    <div class="text-muted small">Sports games with friends</div>
+                    <h1>Create a room.<br />Share the code. Play.</h1>
+                }
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-dark" asp-controller="Rooms" asp-action="Create"><i class="bi bi-plus-lg"></i>Create room</a>
+                    <a class="btn btn-light" asp-controller="Rooms" asp-action="Join"><i class="bi bi-key"></i>Join</a>
+                </div>
+            </div>
+            @if (Model.Me != null)
+            {
+                var pct = (double)Model.Me.XpIntoLevel() / SportQuestParty.Models.User.XpPerLevel;
+                <svg class="level-ring" width="112" height="112" viewBox="0 0 104 104" role="img" aria-label="Level @Model.Me.Level">
+                    <circle cx="52" cy="52" r="44" fill="none" stroke="#EEF3EF" stroke-width="8" />
+                    <circle cx="52" cy="52" r="44" fill="none" stroke="#2F6B53" stroke-width="8" stroke-linecap="round"
+                            stroke-dasharray="@((pct * ringLen).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)) @ringLen.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)"
+                            transform="rotate(-90 52 52)" />
+                    <text x="52" y="52" text-anchor="middle" font-size="26" font-weight="600" fill="#1D1D1F" font-family="Plus Jakarta Sans, sans-serif">@Model.Me.Level</text>
+                    <text x="52" y="69" text-anchor="middle" font-size="11" fill="#86868B" font-family="Plus Jakarta Sans, sans-serif">level</text>
+                </svg>
+            }
+            else
+            {
+                <div class="tile tile-sage d-none d-sm-inline-flex" style="width:96px;height:96px;border-radius:28px;font-size:2.6rem"><i class="bi bi-dribbble"></i></div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column justify-content-center">
+                @if (Model.Me != null)
+                {
+                    <div class="kv"><span>Total XP</span><b>@Model.Me.TotalXP</b></div>
+                    <div class="kv"><span>Coins</span><b>@Model.Me.Coins</b></div>
+                    <div class="kv"><span>Record</span><b>@Model.Me.Wins – @Model.Me.Losses</b></div>
+                }
+                else
+                {
+                    <div class="kv"><span>Players</span><b>@Model.TotalPlayers</b></div>
+                    <div class="kv"><span>Matches played</span><b>@Model.TotalMatches</b></div>
+                    <div class="kv"><span>Game modes</span><b>@Model.Modes.Count</b></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-baseline">
+                <span>Open rooms</span>
+                <a asp-controller="Rooms" asp-action="Index" class="small text-muted">See all</a>
+            </div>
+            <div class="card-body pt-1">
+                @if (!Model.OpenRooms.Any())
+                {
+                    <div class="text-muted py-3">No open rooms yet. Create the first one.</div>
+                }
+                @foreach (var r in Model.OpenRooms)
+                {
+                    var quick = r.GameMode?.GoalsToWin == 1;
+                    <a class="row-item text-reset" asp-controller="Rooms" asp-action="Play" asp-route-code="@r.RoomCode">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="tile @(quick ? "tile-amber" : "tile-sage")"><i class="bi @(quick ? "bi-lightning-charge" : "bi-dribbble")"></i></span>
+                            <div>
+                                <div class="fw-medium">@r.RoomName</div>
+                                <div class="small text-muted">@r.GameMode?.ModeName · host @r.Host?.Username</div>
+                            </div>
+                        </div>
+                        <span class="code-chip">@r.RoomCode</span>
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Game modes</div>
+            <div class="card-body pt-1">
+                @foreach (var g in Model.Modes)
+                {
+                    <div class="row-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="tile tile-blue"><i class="bi bi-controller"></i></span>
+                            <div>
+                                <div class="fw-medium">@g.ModeName</div>
+                                <div class="small text-muted">First to @g.GoalsToWin · @(g.DurationSec / 60) min · +@g.WinXP XP</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-baseline">
+                <span>Top players</span>
+                <a asp-controller="Leaderboard" asp-action="Index" class="small text-muted">Leaderboard</a>
+            </div>
+            <div class="card-body pt-1">
+                @{ var rank = 1; }
+                @foreach (var u in Model.TopPlayers)
+                {
+                    <div class="row-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="rank-@rank" style="width:14px">@rank</span>
+                            @AvatarHtml.Render(u.Avatar, 34)
+                            <span class="fw-medium">@u.Username</span>
+                        </div>
+                        <span class="text-muted small">@u.TotalXP xp</span>
+                    </div>
+                    rank++;
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Latest results</div>
+            <div class="card-body pt-1">
+                @foreach (var m in Model.RecentMatches)
+                {
+                    var a = m.Players.FirstOrDefault(p => p.Team == Team.A)?.User?.Username ?? "?";
+                    var b = m.Players.FirstOrDefault(p => p.Team == Team.B)?.User?.Username ?? "Guest";
+                    <div class="row-item">
+                        <span class="small"><span style="color:var(--red-ink)">@a</span> <span class="text-muted">vs</span> <span style="color:var(--blue-ink)">@b</span></span>
+                        <span class="fw-semibold">@m.TeamAScore – @m.TeamBScore</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

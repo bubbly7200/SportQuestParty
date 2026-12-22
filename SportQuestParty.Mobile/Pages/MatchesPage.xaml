@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.MatchesPage"
+             Shell.NavBarIsVisible="False"
+             Title="Matches">
+    <Grid RowDefinitions="Auto,*" Padding="20,24,20,0" RowSpacing="16">
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="HeaderLabel" Text="My match history" Style="{StaticResource PageTitle}" />
+                <Label x:Name="HintLabel" Text="Online games are saved automatically." Style="{StaticResource Sub}" />
+            </VerticalStackLayout>
+            <Button x:Name="AddButton" Grid.Column="1" Clicked="OnAddClicked" IsVisible="False"
+                    WidthRequest="48" HeightRequest="48" MinimumHeightRequest="48" Padding="0" CornerRadius="24" VerticalOptions="Center">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcPlus}" Color="White" Size="20" />
+                </Button.ImageSource>
+            </Button>
+        </Grid>
+
+        <RefreshView Grid.Row="1" x:Name="Refresher" Refreshing="OnRefreshing">
+            <CollectionView x:Name="ItemsList" SelectionMode="Single" SelectionChanged="OnSelected">
+                <CollectionView.EmptyView>
+                    <Label Text="No matches yet. Go play one!" Style="{StaticResource Sub}" HorizontalOptions="Center" Margin="0,48" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="16,14">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="10">
+                                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                        <Ellipse Fill="#E8735A" WidthRequest="10" HeightRequest="10" VerticalOptions="Center" />
+                                        <Label Text="{Binding RedName}" Style="{StaticResource Strong}" LineBreakMode="TailTruncation" />
+                                    </HorizontalStackLayout>
+                                    <Border Grid.Column="1" BackgroundColor="{StaticResource Bg}" StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10" Padding="12,4">
+                                        <Label Text="{Binding ScoreText}" FontFamily="JakartaBold" FontSize="17" />
+                                    </Border>
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="8" HorizontalOptions="End" VerticalOptions="Center">
+                                        <Label Text="{Binding BlueName}" Style="{StaticResource Strong}" LineBreakMode="TailTruncation" />
+                                        <Ellipse Fill="#5B8DEF" WidthRequest="10" HeightRequest="10" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                                <Label Text="{Binding Subtitle}" Style="{StaticResource Sub}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

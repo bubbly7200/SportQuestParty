@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.RegisterPage"
+             Title="Create account">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24" Spacing="14">
+            <Label Text="Create your player" Style="{StaticResource PageTitle}" />
+            <Label Text="You can change your avatar after signing up." Style="{StaticResource Sub}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Username (letters, numbers, _)" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="UsernameEntry" Keyboard="Plain" IsSpellCheckEnabled="False" />
+                    </Border>
+                    <Label Text="Email" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="EmailEntry" Keyboard="Email" />
+                    </Border>
+                    <Label Text="Password (min 6 characters)" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="PasswordEntry" IsPassword="True" />
+                    </Border>
+                    <Label Text="Confirm password" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="ConfirmEntry" IsPassword="True" />
+                    </Border>
+                    <Label x:Name="ErrorLabel" Style="{StaticResource ErrorText}" IsVisible="False" />
+                    <Button x:Name="SaveButton" Text="Sign up" Clicked="OnSignUpClicked" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.MatchDetailPage"
+             Title="Match">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24" Spacing="14">
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="TitleLabel" Style="{StaticResource PageTitle}" />
+                <Label x:Name="InfoLabel" Style="{StaticResource Sub}" />
+            </VerticalStackLayout>
+
+            <!-- Scoreboard -->
+            <Border Style="{StaticResource Card}" Padding="16,22">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto,*">
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="6">
+                            <Border BackgroundColor="{StaticResource RedTint}" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                                    Padding="10,3" HorizontalOptions="Center">
+                                <Label Text="RED" FontFamily="JakartaBold" FontSize="11" CharacterSpacing="1" TextColor="{StaticResource RedInk}" />
+                            </Border>
+                            <Label x:Name="RedLabel" Style="{StaticResource Strong}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Label x:Name="ScoreLabel" Grid.Column="1" FontFamily="JakartaBold" FontSize="36"
+                               CharacterSpacing="-1" VerticalOptions="Center" Margin="12,0" />
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="6">
+                            <Border BackgroundColor="{StaticResource BlueTint}" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                                    Padding="10,3" HorizontalOptions="Center">
+                                <Label Text="BLUE" FontFamily="JakartaBold" FontSize="11" CharacterSpacing="1" TextColor="{StaticResource BlueInk}" />
+                            </Border>
+                            <Label x:Name="BlueLabel" Style="{StaticResource Strong}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border Style="{StaticResource Pill}" HorizontalOptions="Center">
+                        <HorizontalStackLayout Spacing="6">
+                            <Label Text="{StaticResource IcTrophy}" Style="{StaticResource Icon}" FontSize="12" TextColor="{StaticResource SageInk}" />
+                            <Label x:Name="WinnerLabel" Style="{StaticResource PillText}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Players &amp; rewards" Style="{StaticResource H2}" />
+                    <VerticalStackLayout x:Name="PlayersList" Spacing="0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="0">
+                                    <BoxView Style="{StaticResource Divider}" />
+                                    <Label Text="{Binding Line}" FontSize="13" TextColor="#4A4A4F" Padding="0,10" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout x:Name="AdminBox" Spacing="10" IsVisible="False">
+                <Button Text="Edit match" Clicked="OnEditClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcPencil}" Color="White" Size="15" />
+                    </Button.ImageSource>
+                </Button>
+                <Button Text="Delete match" Style="{StaticResource DangerButton}" Clicked="OnDeleteClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcTrash}" Color="#B5543E" Size="15" />
+                    </Button.ImageSource>
+                </Button>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

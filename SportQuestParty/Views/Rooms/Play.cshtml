@@ -1,0 +1,112 @@
+@model Room
+@{
+    ViewData["Title"] = $"Room {Model.RoomCode}";
+    ViewData["BodyClass"] = "play-page";
+    bool local = ViewBag.Local;
+    string joinUrl = ViewBag.JoinUrl;
+    var emotes = (string[])ViewBag.Emotes;
+    var isLocalhost = Context.Request.Host.Host is "localhost" or "127.0.0.1";
+}
+
+<div class="gs" id="gs">
+
+    <!-- ===================================================== 1. LOBBY PLAZA -->
+    <section id="lobbyScreen" class="gs-screen">
+        <div class="gs-head">
+            <div class="gs-muted">@Model.RoomName</div>
+            <div class="gs-code">@Model.RoomCode</div>
+            <div class="gs-muted">@Model.GameMode?.ModeName · @(local ? "same device" : "first to " + Model.GameMode?.GoalsToWin)</div>
+        </div>
+
+        <div id="plaza" class="plaza" aria-label="Lobby plaza – tap to walk around">
+            <div class="plaza-lines"></div>
+            <div class="plaza-circle"></div>
+        </div>
+        <div class="gs-muted text-center">Tap the field to walk around</div>
+
+        <div class="gs-panel"><div id="seats" class="seats"></div></div>
+        <div id="spectators" class="gs-muted text-center small"></div>
+        <div id="lobbyHint" class="gs-hint"></div>
+
+        <div class="gs-actions">
+            <button id="readyBtn" class="gs-btn gs-btn-main d-none" type="button">I'm ready</button>
+            @if (!local)
+            {
+                <button id="qrBtn" class="gs-btn gs-btn-icon" type="button" aria-label="Invite with QR code" title="Invite"><i class="bi bi-share"></i></button>
+            }
+            <button class="gs-btn gs-btn-icon emote-open" type="button" aria-label="Send an emote" title="Emote"><i class="bi bi-emoji-smile"></i></button>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2. GAME -->
+    <section id="gameScreen" class="gs-screen d-none">
+        <div class="gs-top">
+            <div class="gs-player"><span id="avA" class="gs-av" style="background:var(--red-tint)">🙂</span><span id="nameA">Red</span></div>
+            <div class="gs-score"><span id="scoreA">0</span> : <span id="scoreB">0</span></div>
+            <div class="gs-player justify-content-end"><span id="nameB">Blue</span><span id="avB" class="gs-av" style="background:var(--blue-tint)">🙂</span></div>
+        </div>
+        <div id="turnBanner" class="gs-turn">Get ready…</div>
+        <div class="pitch-wrap">
+            <canvas id="pitch" width="360" height="560" aria-label="Finger soccer pitch"></canvas>
+            <div id="emoteLayer"></div>
+        </div>
+        <div id="gameHint" class="gs-muted text-center">Drag one of your discs back, let go to shoot</div>
+        <div class="gs-bottom">
+            <span class="gs-clock"><i class="bi bi-clock me-1"></i><span id="clock">--:--</span></span>
+            <button class="gs-btn gs-btn-small emote-open" type="button"><i class="bi bi-emoji-smile me-1"></i>Emote</button>
+        </div>
+    </section>
+
+    <!-- ===================================================== 3. RESULT -->
+    <section id="resultScreen" class="gs-screen d-none"></section>
+
+    <!-- emote picker -->
+    <div id="emoteMenu" class="emote-menu d-none">
+        @foreach (var e in emotes)
+        {
+            <button type="button" class="emote-btn" data-emote="@e">@e</button>
+        }
+    </div>
+
+    <div id="gameMsg" class="gs-error"></div>
+</div>
+
+<!-- invite pop-up -->
+<div id="qrModal" class="gs-modal d-none" role="dialog" aria-label="Invite a friend">
+    <div class="gs-modal-card">
+        <div class="fw-bold fs-5 mb-2">Invite a friend</div>
+        <div id="qr" class="mx-auto mb-2" style="width:180px;height:180px"></div>
+        <div class="small text-muted">Scan the QR, or open this link and enter code <b>@Model.RoomCode</b></div>
+        <div class="small fw-semibold text-break my-2" id="joinUrl">@joinUrl</div>
+        @if (isLocalhost)
+        {
+            <div class="alert alert-warning p-2 small text-start">
+                This page is open as <b>localhost</b>, so phones can't use this link. Open the site with your laptop's IP
+                (e.g. <code>http://192.168.x.x:5080</code>) – see README section 3.
+            </div>
+        }
+        <div class="d-flex gap-2 justify-content-center">
+            <button class="btn btn-outline-success btn-sm" id="copyBtn" type="button">Copy link</button>
+            <button class="btn btn-success btn-sm" id="qrClose" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <a asp-action="Index" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Leave room</a>
+</div>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/lib/qrcode-generator/qrcode.js"></script>
+    <script>
+        window.SQ_CONFIG = {
+            code: "@Model.RoomCode",
+            local: @(local ? "true" : "false"),
+            me: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(User.Identity?.Name ?? "")),
+            matchUrl: "@Url.Action("Details", "Matches")/",
+            modeName: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.GameMode?.ModeName ?? ""))
+        };
+    </script>
+    <script src="~/js/game.js" asp-append-version="true"></script>
+}

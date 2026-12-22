@@ -1,0 +1,53 @@
+@model MatchFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+<input type="hidden" asp-for="MatchId" />
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="GameModeId" class="form-label"></label>
+        <select asp-for="GameModeId" class="form-select" asp-items="ViewBag.Modes"><option value="">-- choose --</option></select>
+        <span asp-validation-for="GameModeId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="RoomId" class="form-label"></label>
+        <select asp-for="RoomId" class="form-select" asp-items="ViewBag.Rooms"><option value="">(no room – offline match)</option></select>
+        <span asp-validation-for="RoomId" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row align-items-end">
+    <div class="col-md-4 mb-3">
+        <label asp-for="PlayerAId" class="form-label text-danger fw-semibold"></label>
+        <select asp-for="PlayerAId" class="form-select" asp-items="ViewBag.PlayersA"><option value="">-- choose --</option></select>
+        <span asp-validation-for="PlayerAId" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-2 mb-3">
+        <label asp-for="TeamAScore" class="form-label"></label>
+        <input asp-for="TeamAScore" class="form-control" />
+        <span asp-validation-for="TeamAScore" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-2 mb-3">
+        <label asp-for="TeamBScore" class="form-label"></label>
+        <input asp-for="TeamBScore" class="form-control" />
+        <span asp-validation-for="TeamBScore" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="PlayerBId" class="form-label text-primary fw-semibold"></label>
+        <select asp-for="PlayerBId" class="form-select" asp-items="ViewBag.PlayersB"><option value="">-- choose --</option></select>
+        <span asp-validation-for="PlayerBId" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<MatchStatus>()"></select>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="StartedAt" class="form-label"></label>
+        <input asp-for="StartedAt" class="form-control" type="datetime-local" />
+        <span asp-validation-for="StartedAt" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="EndedAt" class="form-label"></label>
+        <input asp-for="EndedAt" class="form-control" type="datetime-local" />
+        <span asp-validation-for="EndedAt" class="text-danger small"></span>
+    </div>
+</div>

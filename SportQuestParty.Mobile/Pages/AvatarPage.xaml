@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.AvatarPage"
+             Title="Edit avatar">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24" Spacing="14">
+            <Border Style="{StaticResource Card}" Padding="18,40,18,20">
+                <Grid WidthRequest="120" HeightRequest="120" HorizontalOptions="Center">
+                    <Border x:Name="PreviewCircle" StrokeThickness="4" Stroke="White"
+                            StrokeShape="RoundRectangle 60" BackgroundColor="#7F77DD">
+                        <Label x:Name="PreviewFace" Text="🙂" FontSize="58" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label x:Name="PreviewHat" FontSize="50" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,-38,0,0" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Colour" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="ColorPicker" Title="Colour" SelectedIndexChanged="OnChanged" />
+                    </Border>
+                    <Label Text="Hat" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="HatPicker" Title="Hat" SelectedIndexChanged="OnChanged" />
+                    </Border>
+                    <Label Text="Face" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="FacePicker" Title="Face" SelectedIndexChanged="OnChanged" />
+                    </Border>
+                    <Label Text="Favourite emote" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="EmotePicker" Title="Emote" />
+                    </Border>
+                    <Button x:Name="SaveButton" Text="Save avatar" Clicked="OnSaveClicked" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,92 @@
+@model IEnumerable<Room>
+@{
+    ViewData["Title"] = "Rooms";
+    var online = (Dictionary<int, int>)ViewBag.Online;
+    var myClosed = (List<Room>)ViewBag.MyClosed;
+    var me = User.GetUserId();
+}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 page-title">Rooms</h1>
+        <div class="text-muted">Pick a room to join, or create your own and share the code.</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Join" class="btn btn-outline-success"><i class="bi bi-key"></i>Join with code</a>
+        <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i>Create room</a>
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-sm-6 col-md-4">
+        <select name="modeId" class="form-select" asp-items="ViewBag.Modes">
+            <option value="">All game modes</option>
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-success">Filter</button></div>
+</form>
+
+<div class="row g-3">
+    @if (!Model.Any())
+    {
+        <div class="col-12"><div class="card card-body text-muted">No rooms open right now. Create one!</div></div>
+    }
+    @foreach (var r in Model)
+    {
+        var count = online.TryGetValue(r.RoomId, out var c) ? c : 0;
+        var canManage = r.HostUserId == me || User.IsAdmin();
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <div class="fw-bold fs-5">@r.RoomName</div>
+                            <div class="small text-muted">@r.GameMode?.ModeName</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="small text-muted">Code</div>
+                            <div class="room-code">@r.RoomCode</div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        <span class="badge @(r.Status == RoomStatus.Playing ? "bg-danger" : "bg-success")">@r.Status</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-person me-1"></i>@count / @r.MaxPlayers online</span>
+                        @if (r.IsPrivate) { <span class="badge bg-dark"><i class="bi bi-lock me-1"></i>Private</span> }
+                        <span class="badge bg-light text-dark border">Host: @r.Host?.Username</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                        <a asp-action="Play" asp-route-code="@r.RoomCode" class="btn btn-sm btn-success">Join online</a>
+                        @if (r.HostUserId == me)
+                        {
+                            <a asp-action="Play" asp-route-code="@r.RoomCode" asp-route-local="true" class="btn btn-sm btn-outline-success">Same device</a>
+                        }
+                        <a asp-action="Details" asp-route-id="@r.RoomId" class="btn btn-sm btn-outline-secondary">Details</a>
+                        @if (canManage)
+                        {
+                            <a asp-action="Edit" asp-route-id="@r.RoomId" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@r.RoomId" class="btn btn-sm btn-outline-danger">Delete</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (myClosed.Any())
+{
+    <h2 class="h5 mt-5">My closed rooms</h2>
+    <div class="card">
+        <ul class="list-group list-group-flush">
+            @foreach (var r in myClosed)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>@r.RoomName <span class="text-muted small">(@r.GameMode?.ModeName, code @r.RoomCode)</span></span>
+                    <span>
+                        <a asp-action="Edit" asp-route-id="@r.RoomId" class="btn btn-sm btn-outline-primary">Re-open / edit</a>
+                        <a asp-action="Delete" asp-route-id="@r.RoomId" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </span>
+                </li>
+            }
+        </ul>
+    </div>
+}

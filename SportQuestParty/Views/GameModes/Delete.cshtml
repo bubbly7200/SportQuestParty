@@ -1,0 +1,30 @@
+@model GameMode
+@{
+    ViewData["Title"] = "Delete game mode";
+    var inUse = Model.Rooms.Any() || Model.Matches.Any();
+}
+<h1 class="h3 page-title text-danger">Delete game mode?</h1>
+@if (inUse)
+{
+    <div class="alert alert-warning" style="max-width:560px">
+        This mode is used by <b>@Model.Rooms.Count room(s)</b> and <b>@Model.Matches.Count match(es)</b>, so it can't be deleted
+        without breaking the history. <a asp-action="Edit" asp-route-id="@Model.GameModeId">Edit it</a> and untick <b>Active</b> instead.
+    </div>
+}
+<div class="card" style="max-width:560px">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-5">Name</dt><dd class="col-7">@Model.ModeName</dd>
+            <dt class="col-5">Sport</dt><dd class="col-7">@Model.SportType</dd>
+            <dt class="col-5">Goals to win</dt><dd class="col-7">@Model.GoalsToWin</dd>
+            <dt class="col-5">Active</dt><dd class="col-7">@(Model.IsActive ? "Yes" : "No")</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.GameModeId" />
+            <button type="submit" class="btn btn-danger" disabled="@inUse">Yes, delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

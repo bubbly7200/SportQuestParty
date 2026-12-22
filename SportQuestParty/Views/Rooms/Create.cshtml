@@ -1,0 +1,56 @@
+@model Room
+@{
+    ViewData["Title"] = "Create room";
+}
+<h1 class="h3 page-title">Create a room</h1>
+<p class="page-sub">You'll get a 4-digit code to share with your friend.</p>
+<div class="card" style="max-width:640px">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="RoomName" class="form-label"></label>
+                <input asp-for="RoomName" class="form-control" />
+                <span asp-validation-for="RoomName" class="text-danger small"></span>
+            </div>
+            <div class="row">
+                <div class="col-sm-8 mb-3">
+                    <label asp-for="GameModeId" class="form-label"></label>
+                    <select asp-for="GameModeId" class="form-select" asp-items="ViewBag.GameModeId"></select>
+                    <span asp-validation-for="GameModeId" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <label asp-for="MaxPlayers" class="form-label"></label>
+                    <input asp-for="MaxPlayers" class="form-control" min="2" max="10" />
+                    <span asp-validation-for="MaxPlayers" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="IsPrivate" class="form-check-input" />
+                <label asp-for="IsPrivate" class="form-check-label">Private room (hidden from the list – join by code only)</label>
+            </div>
+
+            <label class="form-label fw-semibold">How will you play?</label>
+            <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                    <input type="radio" class="btn-check" name="playMode" id="pmOnline" value="online" checked />
+                    <label class="btn btn-outline-success w-100 text-start p-3" for="pmOnline">
+                        <div class="fw-bold"><i class="bi bi-phone me-1"></i>Two devices</div>
+                        <div class="small">Each player uses their own phone or laptop.</div>
+                    </label>
+                </div>
+                <div class="col-sm-6">
+                    <input type="radio" class="btn-check" name="playMode" id="pmLocal" value="local" />
+                    <label class="btn btn-outline-success w-100 text-start p-3" for="pmLocal">
+                        <div class="fw-bold"><i class="bi bi-people me-1"></i>Same device</div>
+                        <div class="small">Pass-and-play on one tablet/phone (half rewards).</div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-play"><i class="bi bi-arrow-right-circle"></i>Create &amp; enter room</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

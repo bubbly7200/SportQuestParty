@@ -1,0 +1,67 @@
+@model Avatar
+@{
+    ViewData["Title"] = "Edit avatar";
+}
+<h1 class="h3 page-title">Edit avatar</h1>
+<p class="page-sub">This is how other players see you in the lobby and in game.</p>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body pt-5 pb-4">
+                <div id="preview">@AvatarHtml.Render(Model, 120)</div>
+                <div class="mt-3 text-muted small">Preview</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Edit" method="post" id="avatarForm">
+                    <div asp-validation-summary="All" class="text-danger small mb-2"></div>
+                    <div class="mb-3">
+                        <label asp-for="BodyColor" class="form-label"></label>
+                        <input asp-for="BodyColor" type="color" class="form-control form-control-color" />
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4 mb-3">
+                            <label asp-for="HatStyle" class="form-label"></label>
+                            <select asp-for="HatStyle" class="form-select" asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(Avatar.HatOptions))"></select>
+                        </div>
+                        <div class="col-sm-4 mb-3">
+                            <label asp-for="FaceStyle" class="form-label"></label>
+                            <select asp-for="FaceStyle" class="form-select" asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(Avatar.FaceOptions))"></select>
+                        </div>
+                        <div class="col-sm-4 mb-3">
+                            <label asp-for="Emote" class="form-label"></label>
+                            <select asp-for="Emote" class="form-select" asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(Avatar.EmoteOptions))"></select>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Save avatar</button>
+                        <a asp-controller="Account" asp-action="Profile" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+                <form asp-action="Reset" method="post" class="mt-3">
+                    <button type="submit" class="btn btn-link text-danger p-0">Reset to default</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // live preview while choosing
+    const hats = { Cap: "🧢", Crown: "👑", Headband: "🎽", Beanie: "🎿", None: "" };
+    const faces = { Smile: "🙂", Cool: "😎", Wink: "😉", Fierce: "😤" };
+    function refresh() {
+        const f = document.getElementById("avatarForm");
+        const color = f.BodyColor.value, hat = hats[f.HatStyle.value] || "", face = faces[f.FaceStyle.value] || "🙂";
+        document.getElementById("preview").innerHTML =
+            `<span class="sq-avatar" style="width:120px;height:120px;background:${color};font-size:60px">` +
+            (hat ? `<span class="sq-hat" style="font-size:60px">${hat}</span>` : "") + `<span>${face}</span></span>`;
+    }
+    document.querySelectorAll("#avatarForm input, #avatarForm select").forEach(el => el.addEventListener("input", refresh));
+</script>
+}

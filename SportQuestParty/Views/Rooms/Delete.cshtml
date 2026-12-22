@@ -1,0 +1,24 @@
+@model Room
+@{
+    ViewData["Title"] = "Delete room";
+}
+<h1 class="h3 page-title text-danger">Delete room?</h1>
+<p class="page-sub">The room will be removed. Its @Model.Matches.Count match(es) stay in the match history.</p>
+<div class="card" style="max-width:520px">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-5">Name</dt><dd class="col-7">@Model.RoomName</dd>
+            <dt class="col-5">Code</dt><dd class="col-7 room-code">@Model.RoomCode</dd>
+            <dt class="col-5">Game mode</dt><dd class="col-7">@Model.GameMode?.ModeName</dd>
+            <dt class="col-5">Host</dt><dd class="col-7">@Model.Host?.Username</dd>
+            <dt class="col-5">Status</dt><dd class="col-7">@Model.Status</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.RoomId" />
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

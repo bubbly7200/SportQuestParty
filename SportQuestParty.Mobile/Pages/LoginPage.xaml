@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.LoginPage"
+             Shell.NavBarIsVisible="False"
+             Title="Log in">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,56,24,24" Spacing="14">
+            <!-- Brand mark -->
+            <Border BackgroundColor="{StaticResource Brand}" StrokeThickness="0" StrokeShape="RoundRectangle 18"
+                    WidthRequest="60" HeightRequest="60" HorizontalOptions="Start">
+                <Label Text="{StaticResource IcLightning}" Style="{StaticResource Icon}" FontSize="26" TextColor="White" />
+            </Border>
+            <VerticalStackLayout Spacing="4" Margin="0,8,0,8">
+                <Label Text="SportQuest Party" Style="{StaticResource PageTitle}" />
+                <Label Text="Log in to play, manage rooms and track your matches." Style="{StaticResource Sub}" FontSize="14" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Username" Style="{StaticResource FieldLabel}" Margin="2,0,0,2" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="UsernameEntry" Placeholder="e.g. ali" Keyboard="Plain" IsSpellCheckEnabled="False" />
+                    </Border>
+                    <Label Text="Password" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="PasswordEntry" Placeholder="••••••" IsPassword="True" ReturnType="Go" Completed="OnLoginClicked" />
+                    </Border>
+                    <Label x:Name="ErrorLabel" Style="{StaticResource ErrorText}" IsVisible="False" Margin="2,8,0,0" />
+                    <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False" Margin="0,8,0,0" />
+                    <Button x:Name="LoginButton" Text="Log in" Clicked="OnLoginClicked" Margin="0,14,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Create an account" Style="{StaticResource OutlineButton}" Clicked="OnRegisterClicked" />
+
+            <Border Style="{StaticResource SoftCard}" Padding="16,14">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Demo accounts" Style="{StaticResource Kicker}" TextColor="{StaticResource SageInk}" />
+                    <Label Text="Admin · admin / admin123" FontSize="13" TextColor="{StaticResource Brand}" />
+                    <Label Text="Players · ali, abu, siti / 123456" FontSize="13" TextColor="{StaticResource Brand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                <Label x:Name="ServerLabel" Style="{StaticResource Sub}" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Server" Style="{StaticResource ChipButton}" Clicked="OnSettingsClicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcGear}" Color="#1F3D33" Size="14" />
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

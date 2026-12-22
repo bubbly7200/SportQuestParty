@@ -1,0 +1,16 @@
+@model PlayerFormViewModel
+@{
+    ViewData["Title"] = "New player";
+}
+<h1 class="h3 page-title">New player</h1>
+<p class="page-sub">Create a player or admin account. A default avatar is created automatically.</p>
+<div class="card" style="max-width:760px">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-success">Create player</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

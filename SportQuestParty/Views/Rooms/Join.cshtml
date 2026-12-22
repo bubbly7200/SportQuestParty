@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Join room";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4 text-center">
+        <div class="tile tile-sage mx-auto mb-3" style="width:72px;height:72px;border-radius:24px;font-size:2rem"><i class="bi bi-key"></i></div>
+        <h1 class="h3 page-title">Join a room</h1>
+        <p class="page-sub">Type the 4-digit code your friend shared.</p>
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Join" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+                    <input name="code" class="form-control form-control-lg text-center room-code mb-3"
+                           inputmode="numeric" maxlength="6" placeholder="4821" autofocus required />
+                    <button type="submit" class="btn btn-play w-100 btn-lg">Join</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

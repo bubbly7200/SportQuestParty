@@ -1,0 +1,48 @@
+@model PlayerFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+<input type="hidden" asp-for="UserId" />
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Username" class="form-label"></label>
+        <input asp-for="Username" class="form-control" />
+        <span asp-validation-for="Username" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Password" class="form-label">@(Model.UserId == 0 ? "Password" : "Password (leave blank to keep current)")</label>
+        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Role" class="form-label"></label>
+        <select asp-for="Role" class="form-select" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="TotalXP" class="form-label"></label>
+        <input asp-for="TotalXP" class="form-control" />
+        <span asp-validation-for="TotalXP" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="Coins" class="form-label"></label>
+        <input asp-for="Coins" class="form-control" />
+        <span asp-validation-for="Coins" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="Wins" class="form-label"></label>
+        <input asp-for="Wins" class="form-control" />
+        <span asp-validation-for="Wins" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="Losses" class="form-label"></label>
+        <input asp-for="Losses" class="form-control" />
+        <span asp-validation-for="Losses" class="text-danger small"></span>
+    </div>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label">Account is active (can log in)</label>
+</div>

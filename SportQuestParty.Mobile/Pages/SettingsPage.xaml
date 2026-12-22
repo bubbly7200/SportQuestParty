@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.SettingsPage"
+             Title="Server settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24" Spacing="14">
+            <Label Text="Web server address" Style="{StaticResource H1}" />
+            <Label Style="{StaticResource Sub}"
+                   Text="The mobile app uses the same database as the website through its API. Run the web project first, then point the app to it." />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="UrlEntry" Keyboard="Url" IsSpellCheckEnabled="False" />
+                    </Border>
+                    <Label x:Name="StatusLabel" FontSize="13" IsVisible="False" />
+                    <Button Text="Test connection" Style="{StaticResource OutlineButton}" Clicked="OnTestClicked" />
+                    <Button Text="Save" Clicked="OnSaveClicked" />
+                    <Button Text="Reset to default" Style="{StaticResource OutlineButton}" Clicked="OnResetClicked" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource SoftCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Which address?" Style="{StaticResource Kicker}" />
+                    <Label Style="{StaticResource Sub}" Text="• Android emulator → http://10.0.2.2:5296" />
+                    <Label Style="{StaticResource Sub}" Text="• Windows app → http://localhost:5296" />
+                    <Label Style="{StaticResource Sub}" Text="• Real phone on the same Wi-Fi → http://&lt;laptop-IP&gt;:5080 (run the web app with the LAN profile)" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

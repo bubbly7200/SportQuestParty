@@ -1,0 +1,62 @@
+@model GameMode
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+<input type="hidden" asp-for="GameModeId" />
+<div class="row">
+    <div class="col-md-7 mb-3">
+        <label asp-for="ModeName" class="form-label"></label>
+        <input asp-for="ModeName" class="form-control" />
+        <span asp-validation-for="ModeName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-5 mb-3">
+        <label asp-for="SportType" class="form-label"></label>
+        <input asp-for="SportType" class="form-control" list="sportList" />
+        <datalist id="sportList"><option>Football</option><option>Badminton</option><option>Basketball</option><option>Table Tennis</option></datalist>
+        <span asp-validation-for="SportType" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>
+<div class="row">
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="MinPlayers" class="form-label"></label>
+        <input asp-for="MinPlayers" class="form-control" />
+        <span asp-validation-for="MinPlayers" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="MaxPlayers" class="form-label"></label>
+        <input asp-for="MaxPlayers" class="form-control" />
+        <span asp-validation-for="MaxPlayers" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="GoalsToWin" class="form-label"></label>
+        <input asp-for="GoalsToWin" class="form-control" />
+        <span asp-validation-for="GoalsToWin" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="DurationSec" class="form-label"></label>
+        <input asp-for="DurationSec" class="form-control" />
+        <span asp-validation-for="DurationSec" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="WinXP" class="form-label"></label>
+        <input asp-for="WinXP" class="form-control" />
+        <span asp-validation-for="WinXP" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <label asp-for="WinCoins" class="form-label"></label>
+        <input asp-for="WinCoins" class="form-control" />
+        <span asp-validation-for="WinCoins" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="ThumbnailUrl" class="form-label"></label>
+        <input asp-for="ThumbnailUrl" class="form-control" placeholder="/images/soccer.png" />
+        <span asp-validation-for="ThumbnailUrl" class="text-danger small"></span>
+    </div>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label">Active (players can create rooms with this mode)</label>
+</div>

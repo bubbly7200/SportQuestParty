@@ -1,0 +1,56 @@
+@model IEnumerable<User>
+@{
+    ViewData["Title"] = "Players";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 page-title">Player management</h1>
+        <div class="text-muted">Create, view, update and delete player accounts.</div>
+    </div>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i>New player</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-sm-6 col-md-4"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search username or email" /></div>
+    <div class="col-sm-4 col-md-3">
+        <select name="role" class="form-select">
+            <option value="">All roles</option>
+            <option value="Player" selected="@((string?)ViewBag.Role == "Player")">Player</option>
+            <option value="Admin" selected="@((string?)ViewBag.Role == "Admin")">Admin</option>
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-success">Filter</button></div>
+</form>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Player</th><th>Email</th><th>Role</th><th>Level</th><th>XP</th><th>W / L</th><th>Status</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="8" class="text-muted">No players found.</td></tr>
+                }
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td><div class="d-flex align-items-center gap-2">@AvatarHtml.Render(u.Avatar, 32) <span class="fw-semibold">@u.Username</span></div></td>
+                        <td>@u.Email</td>
+                        <td>@if (u.Role == UserRole.Admin) { <span class="badge bg-warning text-dark">Admin</span> } else { <span class="badge bg-secondary">Player</span> }</td>
+                        <td>@u.Level</td>
+                        <td>@u.TotalXP</td>
+                        <td>@u.Wins / @u.Losses</td>
+                        <td>@if (u.IsActive) { <span class="badge bg-success">Active</span> } else { <span class="badge bg-danger">Inactive</span> }</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@u.UserId" class="btn btn-sm btn-outline-secondary">View</a>
+                            <a asp-action="Edit" asp-route-id="@u.UserId" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@u.UserId" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

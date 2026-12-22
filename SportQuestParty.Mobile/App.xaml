@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- ============================================================
+                 SportQuest Party – "clean & soft" theme (same as the website)
+                 Off-white background, white rounded cards, one deep-green accent.
+                 ============================================================ -->
+            <Color x:Key="Bg">#F6F6F3</Color>
+            <Color x:Key="Surface">#FFFFFF</Color>
+            <Color x:Key="Ink">#1D1D1F</Color>
+            <Color x:Key="Muted">#86868B</Color>
+            <Color x:Key="Faint">#A1A1A6</Color>
+            <Color x:Key="Line">#EDEDEA</Color>
+            <Color x:Key="Brand">#1F3D33</Color>
+            <Color x:Key="Brand2">#2F6B53</Color>
+            <Color x:Key="Sage">#E8F0EA</Color>
+            <Color x:Key="SageLine">#D3E2D7</Color>
+            <Color x:Key="SageInk">#5D7A68</Color>
+            <Color x:Key="Red">#E8735A</Color>
+            <Color x:Key="RedTint">#FBEDE8</Color>
+            <Color x:Key="RedInk">#B5543E</Color>
+            <Color x:Key="Blue">#5B8DEF</Color>
+            <Color x:Key="BlueTint">#EAF1FD</Color>
+            <Color x:Key="BlueInk">#3A64B8</Color>
+            <Color x:Key="AmberTint">#FBF1E6</Color>
+            <Color x:Key="AmberInk">#A8672A</Color>
+
+            <!-- Bootstrap Icons glyphs (same icon set as the website) -->
+            <x:String x:Key="IcHome">&#xf425;</x:String>
+            <x:String x:Key="IcRooms">&#xf308;</x:String>
+            <x:String x:Key="IcModes">&#xf2d4;</x:String>
+            <x:String x:Key="IcMatches">&#xf292;</x:String>
+            <x:String x:Key="IcProfile">&#xf4e1;</x:String>
+            <x:String x:Key="IcTrophy">&#xf5e7;</x:String>
+            <x:String x:Key="IcPlus">&#xf64d;</x:String>
+            <x:String x:Key="IcKey">&#xf44f;</x:String>
+            <x:String x:Key="IcChevron">&#xf285;</x:String>
+            <x:String x:Key="IcGear">&#xf3e5;</x:String>
+            <x:String x:Key="IcPalette">&#xf4b1;</x:String>
+            <x:String x:Key="IcLogout">&#xf1c3;</x:String>
+            <x:String x:Key="IcPencil">&#xf4cb;</x:String>
+            <x:String x:Key="IcTrash">&#xf5de;</x:String>
+            <x:String x:Key="IcCoin">&#xf634;</x:String>
+            <x:String x:Key="IcFlag">&#xf3cc;</x:String>
+            <x:String x:Key="IcClock">&#xf597;</x:String>
+            <x:String x:Key="IcLightning">&#xf46c;</x:String>
+
+            <!-- Page -->
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource Bg}" />
+            </Style>
+
+            <!-- Text -->
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="FontFamily" Value="Jakarta" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+            <Style x:Key="PageTitle" TargetType="Label">
+                <Setter Property="FontFamily" Value="JakartaBold" />
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="CharacterSpacing" Value="-0.5" />
+            </Style>
+            <Style x:Key="H1" TargetType="Label">
+                <Setter Property="FontFamily" Value="JakartaBold" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="CharacterSpacing" Value="-0.3" />
+            </Style>
+            <Style x:Key="H2" TargetType="Label">
+                <Setter Property="FontFamily" Value="JakartaBold" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            </Style>
+            <Style x:Key="Strong" TargetType="Label">
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            </Style>
+            <Style x:Key="Sub" TargetType="Label">
+                <Setter Property="FontFamily" Value="Jakarta" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{StaticResource Muted}" />
+            </Style>
+            <Style x:Key="Kicker" TargetType="Label">
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="CharacterSpacing" Value="1" />
+                <Setter Property="TextColor" Value="{StaticResource Muted}" />
+                <Setter Property="TextTransform" Value="Uppercase" />
+            </Style>
+            <Style x:Key="FieldLabel" TargetType="Label">
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="Margin" Value="2,8,0,2" />
+            </Style>
+            <Style x:Key="ErrorText" TargetType="Label">
+                <Setter Property="FontFamily" Value="Jakarta" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{StaticResource RedInk}" />
+            </Style>
+            <Style x:Key="Icon" TargetType="Label">
+                <Setter Property="FontFamily" Value="Icons" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="TextColor" Value="{StaticResource Brand}" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+            </Style>
+
+            <!-- Inputs: soft grey fields with rounded corners (Border wraps them) -->
+            <Style x:Key="Field" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Bg}" />
+                <Setter Property="Stroke" Value="{StaticResource Line}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+                <Setter Property="Padding" Value="12,0" />
+            </Style>
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource Faint}" />
+                <Setter Property="FontFamily" Value="Jakarta" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="MinimumHeightRequest" Value="46" />
+            </Style>
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource Faint}" />
+                <Setter Property="FontFamily" Value="Jakarta" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="MinimumHeightRequest" Value="80" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="TitleColor" Value="{StaticResource Faint}" />
+                <Setter Property="FontFamily" Value="Jakarta" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="MinimumHeightRequest" Value="46" />
+            </Style>
+            <Style TargetType="Switch">
+                <Setter Property="OnColor" Value="{StaticResource Brand2}" />
+                <Setter Property="ThumbColor" Value="White" />
+            </Style>
+            <Style TargetType="ActivityIndicator">
+                <Setter Property="Color" Value="{StaticResource Brand}" />
+            </Style>
+            <Style TargetType="RefreshView">
+                <Setter Property="RefreshColor" Value="{StaticResource Brand}" />
+            </Style>
+            <Style TargetType="ProgressBar">
+                <Setter Property="ProgressColor" Value="{StaticResource Brand2}" />
+            </Style>
+
+            <!-- Buttons: pill shaped, no shadow -->
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Brand}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="CornerRadius" Value="24" />
+                <Setter Property="Padding" Value="18,12" />
+                <Setter Property="MinimumHeightRequest" Value="48" />
+                <Setter Property="BorderWidth" Value="0" />
+            </Style>
+            <Style x:Key="AccentButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Brand}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="CornerRadius" Value="24" />
+                <Setter Property="Padding" Value="18,12" />
+                <Setter Property="MinimumHeightRequest" Value="48" />
+            </Style>
+            <Style x:Key="SoftButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Sage}" />
+                <Setter Property="TextColor" Value="{StaticResource Brand}" />
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="CornerRadius" Value="24" />
+                <Setter Property="Padding" Value="18,12" />
+                <Setter Property="MinimumHeightRequest" Value="48" />
+                <Setter Property="BorderWidth" Value="0" />
+            </Style>
+            <Style x:Key="OutlineButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                <Setter Property="BorderColor" Value="{StaticResource Line}" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="CornerRadius" Value="24" />
+                <Setter Property="Padding" Value="18,12" />
+                <Setter Property="MinimumHeightRequest" Value="48" />
+            </Style>
+            <Style x:Key="DangerButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource RedTint}" />
+                <Setter Property="TextColor" Value="{StaticResource RedInk}" />
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="CornerRadius" Value="24" />
+                <Setter Property="Padding" Value="18,12" />
+                <Setter Property="MinimumHeightRequest" Value="48" />
+                <Setter Property="BorderWidth" Value="0" />
+            </Style>
+            <Style x:Key="ChipButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+                <Setter Property="TextColor" Value="{StaticResource Brand}" />
+                <Setter Property="BorderColor" Value="{StaticResource Line}" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="Padding" Value="14,6" />
+                <Setter Property="MinimumHeightRequest" Value="36" />
+                <Setter Property="HeightRequest" Value="36" />
+            </Style>
+
+            <!-- Surfaces -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+                <Setter Property="Stroke" Value="{StaticResource Line}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+            <Style x:Key="SoftCard" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Sage}" />
+                <Setter Property="Stroke" Value="{StaticResource SageLine}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+            <Style x:Key="Tile" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Sage}" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+                <Setter Property="WidthRequest" Value="40" />
+                <Setter Property="HeightRequest" Value="40" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+            <Style x:Key="Pill" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Sage}" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+                <Setter Property="Padding" Value="10,4" />
+                <Setter Property="HorizontalOptions" Value="Start" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+            <Style x:Key="PillText" TargetType="Label">
+                <Setter Property="FontFamily" Value="JakartaSemi" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{StaticResource SageInk}" />
+            </Style>
+            <Style x:Key="Divider" TargetType="BoxView">
+                <Setter Property="Color" Value="{StaticResource Line}" />
+                <Setter Property="HeightRequest" Value="1" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

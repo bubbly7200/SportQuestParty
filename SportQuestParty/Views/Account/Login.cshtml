@@ -1,0 +1,42 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="text-center mb-3"><span class="sq-mark mx-auto" style="width:52px;height:52px;border-radius:16px"><span style="width:18px;height:18px"></span></span></div>
+        <h1 class="h3 text-center page-title">Log in</h1>
+        <p class="text-center page-sub">Welcome back to SportQuest Party</p>
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label"></label>
+                        <input asp-for="Username" class="form-control" autocomplete="username" autofocus />
+                        <span asp-validation-for="Username" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Log in</button>
+                </form>
+            </div>
+        </div>
+        <p class="text-center mt-3">New here? <a asp-action="Register">Create an account</a></p>
+        <div class="alert alert-light border small">
+            <b>Demo accounts</b><br />
+            Admin: <code>admin</code> / <code>admin123</code><br />
+            Players: <code>ali</code>, <code>abu</code>, <code>siti</code> / <code>123456</code>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

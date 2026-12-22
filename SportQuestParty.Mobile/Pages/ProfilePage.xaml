@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportQuestParty.Mobile.Pages.ProfilePage"
+             Shell.NavBarIsVisible="False"
+             Title="Profile">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,24" Spacing="16">
+            <Label Text="Profile" Style="{StaticResource PageTitle}" />
+
+            <Border Style="{StaticResource Card}" Padding="18,32,18,20">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Grid WidthRequest="92" HeightRequest="92" HorizontalOptions="Center">
+                        <Border x:Name="AvatarCircle" StrokeThickness="4" Stroke="White"
+                                StrokeShape="RoundRectangle 46" BackgroundColor="#7F77DD">
+                            <Label x:Name="FaceLabel" Text="🙂" FontSize="44" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label x:Name="HatLabel" FontSize="36" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,-28,0,0" />
+                    </Grid>
+                    <Label x:Name="NameLabel" Style="{StaticResource H1}" HorizontalOptions="Center" Margin="0,6,0,0" />
+                    <Label x:Name="EmailLabel" Style="{StaticResource Sub}" HorizontalOptions="Center" />
+                    <Border Style="{StaticResource Pill}" HorizontalOptions="Center" Margin="0,4,0,0">
+                        <Label x:Name="RoleLabel" Style="{StaticResource PillText}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Stats list -->
+            <Border Style="{StaticResource Card}" Padding="18,6">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <Label Text="Level" Style="{StaticResource Sub}" FontSize="14" />
+                        <Label x:Name="LevelLabel" Grid.Column="1" Style="{StaticResource Strong}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" />
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <Label Text="Total XP" Style="{StaticResource Sub}" FontSize="14" />
+                        <Label x:Name="XpLabel" Grid.Column="1" Style="{StaticResource Strong}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" />
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <Label Text="Coins" Style="{StaticResource Sub}" FontSize="14" />
+                        <Label x:Name="CoinsLabel" Grid.Column="1" Style="{StaticResource Strong}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" />
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <Label Text="Record" Style="{StaticResource Sub}" FontSize="14" />
+                        <Label x:Name="RecordLabel" Grid.Column="1" Style="{StaticResource Strong}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Menu -->
+            <Border Style="{StaticResource Card}" Padding="8,4">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="10,12">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnAvatarClicked" /></Grid.GestureRecognizers>
+                        <Border Style="{StaticResource Tile}" WidthRequest="34" HeightRequest="34" StrokeShape="RoundRectangle 10">
+                            <Label Text="{StaticResource IcPalette}" Style="{StaticResource Icon}" FontSize="15" />
+                        </Border>
+                        <Label Grid.Column="1" Text="Edit avatar" Style="{StaticResource Strong}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{StaticResource IcChevron}" Style="{StaticResource Icon}" FontSize="13" TextColor="{StaticResource Faint}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" Margin="56,0,0,0" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="10,12">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnLeaderboardClicked" /></Grid.GestureRecognizers>
+                        <Border Style="{StaticResource Tile}" WidthRequest="34" HeightRequest="34" StrokeShape="RoundRectangle 10">
+                            <Label Text="{StaticResource IcTrophy}" Style="{StaticResource Icon}" FontSize="15" />
+                        </Border>
+                        <Label Grid.Column="1" Text="Leaderboard" Style="{StaticResource Strong}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{StaticResource IcChevron}" Style="{StaticResource Icon}" FontSize="13" TextColor="{StaticResource Faint}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" Margin="56,0,0,0" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="10,12">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnSettingsClicked" /></Grid.GestureRecognizers>
+                        <Border Style="{StaticResource Tile}" WidthRequest="34" HeightRequest="34" StrokeShape="RoundRectangle 10">
+                            <Label Text="{StaticResource IcGear}" Style="{StaticResource Icon}" FontSize="15" />
+                        </Border>
+                        <Label Grid.Column="1" Text="Server settings" Style="{StaticResource Strong}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{StaticResource IcChevron}" Style="{StaticResource Icon}" FontSize="13" TextColor="{StaticResource Faint}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Log out" Style="{StaticResource DangerButton}" Clicked="OnLogoutClicked">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="Icons" Glyph="{StaticResource IcLogout}" Color="#B5543E" Size="15" />
+                </Button.ImageSource>
+            </Button>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

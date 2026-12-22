@@ -1,0 +1,61 @@
+@model User
+@{
+    ViewData["Title"] = "My profile";
+    var recent = (List<MatchPlayer>)ViewBag.Recent;
+    var pct = Model.XpIntoLevel() * 100 / SportQuestParty.Models.User.XpPerLevel;
+}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card text-center">
+            <div class="card-body pt-5">
+                @AvatarHtml.Render(Model.Avatar, 96)
+                <h1 class="h4 mt-3 mb-0">@Model.Username</h1>
+                <div class="text-muted small mb-3">@Model.Email · @Model.Role</div>
+                <div class="d-flex justify-content-center gap-2 mb-3">
+                    <span class="badge bg-success fs-6">Level @Model.Level</span>
+                    <span class="badge bg-dark fs-6">Rank #@ViewBag.Rank</span>
+                </div>
+                <div class="small text-muted text-start">XP to level @(Model.Level + 1)</div>
+                <div class="progress mb-1" style="height:10px"><div class="progress-bar bg-warning" style="width:@pct%"></div></div>
+                <div class="small text-muted text-end mb-3">@Model.XpIntoLevel() / @SportQuestParty.Models.User.XpPerLevel</div>
+                <a asp-controller="Avatar" asp-action="Edit" class="btn btn-outline-success w-100">Edit avatar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="stat-tile"><div class="label">Total XP</div><div class="value">@Model.TotalXP</div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-tile"><div class="label">Coins</div><div class="value">@Model.Coins</div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-tile"><div class="label">Wins / losses</div><div class="value">@Model.Wins / @Model.Losses</div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-tile"><div class="label">Win rate</div><div class="value">@Model.WinRate()%</div></div></div>
+        </div>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <span>Recent matches</span>
+                <a asp-controller="Matches" asp-action="Index" class="small">All my matches</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr><th>Date</th><th>Mode</th><th>Team</th><th>Score</th><th>Result</th><th>XP</th></tr></thead>
+                    <tbody>
+                        @if (!recent.Any())
+                        {
+                            <tr><td colspan="6" class="text-muted">No matches yet – go play one!</td></tr>
+                        }
+                        @foreach (var p in recent)
+                        {
+                            <tr>
+                                <td>@p.Match?.StartedAt.ToString("dd MMM, HH:mm")</td>
+                                <td>@p.Match?.GameMode?.ModeName</td>
+                                <td><span class="badge @(p.Team == Team.A ? "badge-red" : "badge-blue")">@Match.TeamName(p.Team)</span></td>
+                                <td>@p.Match?.TeamAScore – @p.Match?.TeamBScore</td>
+                                <td><span class="badge badge-@p.Result.ToString().ToLower()">@p.Result</span></td>
+                                <td>+@p.XPEarned</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
